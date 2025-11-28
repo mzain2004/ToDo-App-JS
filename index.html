@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="todo-app">
+      <h1>To-Do App</h1>
+      <form class="input-area" id="task-form" role="form" aria-label="Add new task">
+        <input
+          type="text"
+          id="task-input"
+          placeholder="Add a new task..."
+          aria-label="Task description"
+          autocomplete="off"
+          maxlength="100"
+        />
+        <button type="submit" id="add-task-btn" aria-label="Add task">+</button>
+      </form>
+      <div class="todos-container">
+        <div class="task-stats" id="task-stats">
+          <span id="total-tasks">0 tasks</span>
+          <span id="completed-tasks">0 completed</span>
+        </div>
+        <div class="task-actions-bar">
+          <button id="clear-completed-btn" class="action-btn secondary">Clear Completed</button>
+          <button id="clear-all-btn" class="action-btn danger">Clear All</button>
+        </div>
+        <ul id="task-list" role="list" aria-label="Task list"></ul>
+        <div class="empty-state" id="empty-state">
+          <img src="./images/empty.png" alt="No tasks" />
+          <p>No tasks yet</p>
+          <span>Add your first task above!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
