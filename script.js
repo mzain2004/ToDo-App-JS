@@ -9,7 +9,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const clearAllBtn = document.getElementById('clear-all-btn');
 
   const loadTasks = () => {
-    const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+    let tasks = [];
+    try {
+      tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+    } catch {
+      // Damaged data in storage: start with an empty list rather than a broken page
+    }
     tasks.forEach(task => addTaskToDOM(task.text, task.completed, task.id));
     updateStats();
     updateEmptyState();
@@ -49,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const generateId = () => {
-    return Date.now().toString() + Math.random().toString(36).substr(2, 9);
+    return Date.now().toString() + Math.random().toString(36).slice(2, 11);
   };
 
   const addTaskToDOM = (text, completed = false, id = null) => {
@@ -62,12 +67,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     li.innerHTML = `
       <input type="checkbox" class="checkbox" ${completed ? 'checked' : ''} aria-label="Mark task as complete">
-      <span class="task-text" contenteditable="false">${text}</span>
+      <span class="task-text" contenteditable="false"></span>
       <div class="task-actions">
         <button class="edit-btn" aria-label="Edit task">✏️</button>
         <button class="delete-btn" aria-label="Delete task">🗑️</button>
       </div>
     `;
+
+    // Set as text, never as HTML, so a task can't inject markup
+    li.querySelector('.task-text').textContent = text;
 
     // Checkbox event
     li.querySelector('.checkbox').addEventListener('change', () => {
@@ -79,42 +87,42 @@ document.addEventListener('DOMContentLoaded', () => {
     const editBtn = li.querySelector('.edit-btn');
     const taskText = li.querySelector('.task-text');
 
+    let savedText = text;
+
+    const stopEditing = () => {
+      taskText.contentEditable = 'false';
+      editBtn.textContent = '✏️';
+      editBtn.setAttribute('aria-label', 'Edit task');
+    };
+
+    const saveEdit = () => {
+      // An empty edit keeps the old text
+      savedText = taskText.textContent.trim() || savedText;
+      taskText.textContent = savedText;
+      stopEditing();
+      saveTasks();
+    };
+
     editBtn.addEventListener('click', () => {
-      const isEditing = taskText.contentEditable === 'true';
-      if (isEditing) {
-        taskText.contentEditable = 'false';
-        editBtn.textContent = '✏️';
-        editBtn.setAttribute('aria-label', 'Edit task');
-        saveTasks();
-      } else {
-        taskText.contentEditable = 'true';
-        taskText.focus();
-        editBtn.textContent = '💾';
-        editBtn.setAttribute('aria-label', 'Save task');
-        // Select all text
-        const range = document.createRange();
-        range.selectNodeContents(taskText);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
+      if (taskText.contentEditable === 'true') {
+        saveEdit();
+        return;
       }
+      taskText.contentEditable = 'true';
+      taskText.focus();
+      editBtn.textContent = '💾';
+      editBtn.setAttribute('aria-label', 'Save task');
+      window.getSelection().selectAllChildren(taskText);
     });
 
-    // Save on Enter key
     taskText.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        taskText.contentEditable = 'false';
-        editBtn.textContent = '✏️';
-        editBtn.setAttribute('aria-label', 'Edit task');
-        saveTasks();
+        saveEdit();
       }
       if (e.key === 'Escape') {
-        taskText.contentEditable = 'false';
-        editBtn.textContent = '✏️';
-        editBtn.setAttribute('aria-label', 'Edit task');
-        // Reset text if editing was cancelled
-        taskText.textContent = text;
+        taskText.textContent = savedText;
+        stopEditing();
       }
     });
 
