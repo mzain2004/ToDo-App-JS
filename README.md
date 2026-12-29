@@ -1,89 +1,28 @@
-# Modern To-Do App
+# To do
 
-A beautiful, responsive, and feature-rich to-do application built with vanilla JavaScript, HTML, and CSS.
+A to-do list that stays in your browser. Plain HTML, CSS and JavaScript, with nothing to install or build.
 
-## Features
+Open `index.html` in a browser.
 
-### ✨ Core Functionality
-- ✅ Add new tasks
-- ✅ Mark tasks as complete/incomplete
-- ✅ Delete individual tasks
-- ✅ Edit tasks inline
-- ✅ Persistent storage (localStorage)
+## What it does
 
-### 🎨 UI/UX Improvements
-- **Modern Glassmorphism Design**: Beautiful backdrop blur effects with gradient backgrounds
-- **Smooth Animations**: Fade-in, slide-in, and slide-out animations for better user experience
-- **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
-- **Empty State**: Friendly empty state with illustration when no tasks exist
-- **Task Statistics**: Real-time display of total and completed tasks
+- Add, tick, edit and delete tasks
+- Show all tasks, only open ones, or only finished ones
+- Undo a delete, including "Delete all tasks"
+- Keeps the list in this browser and in step across open tabs
 
-### 🚀 Enhanced Features
-- **Bulk Actions**: Clear completed tasks or clear all tasks at once
-- **Keyboard Shortcuts**: Press `Ctrl + /` to quickly focus the input field
-- **Inline Editing**: Click the edit button (✏️) to modify tasks directly
-- **Accessibility**: Proper ARIA labels, keyboard navigation, and screen reader support
-- **Smart UX**: Auto-focus input after adding tasks, confirmation dialogs for destructive actions
+In an edit, `Enter` saves and `Escape` cancels. `Ctrl + /` jumps to the new-task field.
 
-## How to Use
+## How it's built
 
-1. **Add a Task**: Type your task in the input field and press Enter or click the + button
-2. **Complete a Task**: Click the checkbox next to any task to mark it as complete
-3. **Edit a Task**: Click the ✏️ button to edit a task inline, then press Enter to save or Escape to cancel
-4. **Delete a Task**: Click the 🗑️ button to remove a task
-5. **Clear Completed**: Use the "Clear Completed" button to remove all completed tasks
-6. **Clear All**: Use the "Clear All" button to remove all tasks (with confirmation)
+| File | Job |
+| --- | --- |
+| `tasks.js` | The list and its rules. It doesn't touch the page |
+| `app.js` | Draws the list, handles input and saves it |
+| `fonts/` | Bricolage Grotesque, under the SIL Open Font License |
 
-## Keyboard Shortcuts
-
-- `Ctrl + /`: Focus the task input field
-
-## Technical Details
-
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **Styling**: Modern CSS with CSS Variables, Flexbox, and Grid
-- **Storage**: Browser localStorage for data persistence
-- **Animations**: CSS keyframes and transitions
-- **Responsive**: Mobile-first design approach
-
-## Browser Support
-
-Works in all modern browsers that support:
-- CSS Variables
-- ES6+ JavaScript features
-- localStorage API
-- CSS backdrop-filter
-
-## Development
-
-To run the app locally:
-
-1. Clone or download the repository
-2. Open `index.html` in your browser, or
-3. Use a local server (recommended for better compatibility):
-
-```bash
-python -m http.server 8000
-```
-
-Then visit `http://localhost:8000`
-
-## File Structure
+Test the rules with Node 18 or newer:
 
 ```
-├── index.html      # Main HTML structure
-├── style.css       # Styling and animations
-├── script.js       # Application logic
-└── images/
-    ├── background.jpg  # Background image
-    └── empty.png       # Empty state illustration
+node --test tests/tasks.test.js
 ```
-
-## Future Enhancements
-
-- [ ] Task categories/tags
-- [ ] Due dates and reminders
-- [ ] Drag and drop reordering
-- [ ] Dark/light theme toggle
-- [ ] Task search and filtering
-- [ ] Export/import functionality
